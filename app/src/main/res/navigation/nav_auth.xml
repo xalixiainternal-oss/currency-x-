@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The start destination is chosen in AuthActivity: wizard on first run, pattern lock afterwards. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/patternFragment">
+
+    <!-- First-time setup wizard -->
+    <fragment android:id="@+id/setupAmountFragment" android:name="com.currencyx.app.ui.auth.SetupAmountFragment">
+        <action android:id="@+id/action_setupAmount_to_setupPattern" app:destination="@id/setupPatternFragment" />
+    </fragment>
+    <fragment android:id="@+id/setupPatternFragment" android:name="com.currencyx.app.ui.auth.SetupPatternFragment">
+        <action android:id="@+id/action_setupPattern_to_setupPin" app:destination="@id/setupPinFragment" />
+    </fragment>
+    <fragment android:id="@+id/setupPinFragment" android:name="com.currencyx.app.ui.auth.SetupPinFragment">
+        <action android:id="@+id/action_setupPin_to_setupDecoy" app:destination="@id/setupDecoyFragment" />
+    </fragment>
+    <fragment android:id="@+id/setupDecoyFragment" android:name="com.currencyx.app.ui.auth.SetupDecoyFragment" />
+
+    <!-- Normal unlock flow: layer 2 (pattern), then layer 3 (PIN / biometric) -->
+    <fragment android:id="@+id/patternFragment" android:name="com.currencyx.app.ui.auth.PatternFragment">
+        <action android:id="@+id/action_pattern_to_pin" app:destination="@id/pinFragment" />
+    </fragment>
+    <fragment android:id="@+id/pinFragment" android:name="com.currencyx.app.ui.auth.PinFragment" />
+</navigation>

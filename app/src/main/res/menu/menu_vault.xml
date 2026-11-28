@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/actionLock" android:title="Lock now" app:showAsAction="never" />
+    <item android:id="@+id/actionDestroy" android:title="Destroy vault" app:showAsAction="never" />
+</menu>

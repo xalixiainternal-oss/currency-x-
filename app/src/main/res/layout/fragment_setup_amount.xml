@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center" android:orientation="vertical" android:padding="24dp">
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Step 1 of 4: secret amount"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center"
+        android:text="Converting exactly this many US dollars opens the vault. Pick a number you would never type by accident."
+        android:textColor="?attr/colorOnSurfaceVariant" />
+    <com.google.android.material.textfield.TextInputLayout
+        style="?attr/textInputOutlinedStyle"
+        android:layout_width="260dp" android:layout_height="wrap_content"
+        android:layout_marginTop="32dp" android:hint="Amount (USD)">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/amountInput"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal" android:maxLength="14"
+            android:text="4206.9" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView
+        android:id="@+id/message"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:textColor="?attr/colorError" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/nextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:text="Next" />
+</LinearLayout>

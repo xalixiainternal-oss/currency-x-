@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/mediaFragment">
+    <fragment android:id="@+id/mediaFragment" android:name="com.currencyx.app.ui.vault.MediaFragment" android:label="Photos &amp; Videos" />
+    <fragment android:id="@+id/filesFragment" android:name="com.currencyx.app.ui.vault.FilesFragment" android:label="Files" />
+    <fragment android:id="@+id/notesFragment" android:name="com.currencyx.app.ui.vault.NotesFragment" android:label="Notes" />
+</navigation>
