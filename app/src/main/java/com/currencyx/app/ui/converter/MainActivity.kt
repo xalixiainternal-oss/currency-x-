@@ -10,6 +10,7 @@ import com.currencyx.app.databinding.ActivityMainBinding
 import com.currencyx.app.domain.model.Currency
 import com.currencyx.app.ui.auth.AuthActivity
 import com.currencyx.app.ui.util.collectWhenStarted
+import com.currencyx.app.ui.util.requestHighRefreshRate
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import dagger.hilt.android.AndroidEntryPoint
 import java.math.BigDecimal
@@ -24,6 +25,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestHighRefreshRate()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

@@ -36,6 +36,8 @@ class MediaFragment : Fragment(R.layout.fragment_media) {
         )
         b.recycler.layoutManager = GridLayoutManager(requireContext(), 3)
         b.recycler.adapter = adapter
+        b.recycler.setHasFixedSize(true)
+        b.recycler.setItemViewCacheSize(24)
         b.fab.setOnClickListener {
             picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
         }

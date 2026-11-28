@@ -7,6 +7,7 @@ import android.graphics.Matrix
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.util.LruCache
 import androidx.exifinterface.media.ExifInterface
 import com.currencyx.app.data.local.AppDatabase
 import com.currencyx.app.data.local.VaultDao
@@ -41,6 +42,14 @@ class VaultRepository @Inject constructor(
     private val crypto: EncryptionHelper
 ) {
     private val resolver get() = context.contentResolver
+
+    // Small RAM cache of decrypted thumbnails (~6 MB) so scrolling doesn't decrypt again and again.
+    // Wiped when the vault closes.
+    private val thumbCache = object : LruCache<Long, ByteArray>(6 * 1024 * 1024) {
+        override fun sizeOf(key: Long, value: ByteArray) = value.size
+    }
+
+    fun clearThumbCache() = thumbCache.evictAll()
 
     // ---------------------------------------------------------------- paths
 
@@ -134,8 +143,11 @@ class VaultRepository @Inject constructor(
     }
 
     suspend fun thumbnailBytes(item: VaultItem): ByteArray? = withContext(Dispatchers.IO) {
+        thumbCache.get(item.id)?.let { return@withContext it }
         val name = item.thumbName ?: return@withContext null
-        try { crypto.decryptToBytes(File(thumbDir(item.profile), name)) } catch (e: Exception) { null }
+        try {
+            crypto.decryptToBytes(File(thumbDir(item.profile), name)).also { thumbCache.put(item.id, it) }
+        } catch (e: Exception) { null }
     }
 
     /** Videos need a seekable file for the player; the copy lives in cache and is wiped on exit/launch. */
@@ -159,6 +171,7 @@ class VaultRepository @Inject constructor(
 
     suspend fun delete(item: VaultItem) = withContext(Dispatchers.IO) {
         dao.delete(item)
+        thumbCache.remove(item.id)
         File(profileDir(item.profile), item.storedName).delete()
         item.thumbName?.let { File(thumbDir(item.profile), it).delete() }
         Unit
@@ -174,6 +187,7 @@ class VaultRepository @Inject constructor(
     /** Removes the database and every encrypted file. Keys are destroyed separately by AuthManager. */
     suspend fun wipeEverything() = withContext(Dispatchers.IO) {
         try { db.close() } catch (e: Exception) { /* ignore */ }
+        thumbCache.evictAll()
         context.deleteDatabase(AppDatabase.NAME)
         File(context.filesDir, VAULT_ROOT).deleteRecursively()
         clearPlaybackCache()

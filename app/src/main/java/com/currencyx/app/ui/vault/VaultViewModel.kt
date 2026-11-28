@@ -58,6 +58,11 @@ class VaultViewModel @Inject constructor(
         }
     }
 
+    override fun onCleared() {
+        repo.clearThumbCache()
+        super.onCleared()
+    }
+
     suspend fun thumbnail(item: VaultItem): ByteArray? = repo.thumbnailBytes(item)
     suspend fun readNote(item: VaultItem): String = repo.readNote(item)
 

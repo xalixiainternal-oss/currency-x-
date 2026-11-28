@@ -3,5 +3,14 @@
     <style name="Theme.CurrencyX" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/seed</item>
         <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:windowAnimationStyle">@style/Animation.CurrencyX</item>
+    </style>
+
+    <!-- Same slide + fade motion for every screen change, forward and back. -->
+    <style name="Animation.CurrencyX" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/act_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/act_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/act_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/act_close_exit</item>
     </style>
 </resources>

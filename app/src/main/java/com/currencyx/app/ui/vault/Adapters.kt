@@ -49,7 +49,12 @@ class MediaAdapter(
         holder.b.root.setOnLongClickListener { onLongClick(item); true }
         holder.job = scope.launch {
             val bytes = loadThumb(item)
-            if (bytes != null) holder.b.thumb.load(ByteBuffer.wrap(bytes))
+            if (bytes != null) {
+                holder.b.thumb.load(ByteBuffer.wrap(bytes)) {
+                    memoryCacheKey("thumb-${item.id}") // decoded bitmap reused when scrolling back
+                    crossfade(150)
+                }
+            }
         }
     }
 

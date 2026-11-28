@@ -6,19 +6,19 @@
 
     <!-- First-time setup wizard -->
     <fragment android:id="@+id/setupAmountFragment" android:name="com.currencyx.app.ui.auth.SetupAmountFragment">
-        <action android:id="@+id/action_setupAmount_to_setupPattern" app:destination="@id/setupPatternFragment" />
+        <action android:id="@+id/action_setupAmount_to_setupPattern" app:enterAnim="@anim/act_open_enter" app:exitAnim="@anim/act_open_exit" app:popEnterAnim="@anim/act_close_enter" app:popExitAnim="@anim/act_close_exit" app:destination="@id/setupPatternFragment" />
     </fragment>
     <fragment android:id="@+id/setupPatternFragment" android:name="com.currencyx.app.ui.auth.SetupPatternFragment">
-        <action android:id="@+id/action_setupPattern_to_setupPin" app:destination="@id/setupPinFragment" />
+        <action android:id="@+id/action_setupPattern_to_setupPin" app:enterAnim="@anim/act_open_enter" app:exitAnim="@anim/act_open_exit" app:popEnterAnim="@anim/act_close_enter" app:popExitAnim="@anim/act_close_exit" app:destination="@id/setupPinFragment" />
     </fragment>
     <fragment android:id="@+id/setupPinFragment" android:name="com.currencyx.app.ui.auth.SetupPinFragment">
-        <action android:id="@+id/action_setupPin_to_setupDecoy" app:destination="@id/setupDecoyFragment" />
+        <action android:id="@+id/action_setupPin_to_setupDecoy" app:enterAnim="@anim/act_open_enter" app:exitAnim="@anim/act_open_exit" app:popEnterAnim="@anim/act_close_enter" app:popExitAnim="@anim/act_close_exit" app:destination="@id/setupDecoyFragment" />
     </fragment>
     <fragment android:id="@+id/setupDecoyFragment" android:name="com.currencyx.app.ui.auth.SetupDecoyFragment" />
 
     <!-- Normal unlock flow: layer 2 (pattern), then layer 3 (PIN / biometric) -->
     <fragment android:id="@+id/patternFragment" android:name="com.currencyx.app.ui.auth.PatternFragment">
-        <action android:id="@+id/action_pattern_to_pin" app:destination="@id/pinFragment" />
+        <action android:id="@+id/action_pattern_to_pin" app:enterAnim="@anim/act_open_enter" app:exitAnim="@anim/act_open_exit" app:popEnterAnim="@anim/act_close_enter" app:popExitAnim="@anim/act_close_exit" app:destination="@id/pinFragment" />
     </fragment>
     <fragment android:id="@+id/pinFragment" android:name="com.currencyx.app.ui.auth.PinFragment" />
 </navigation>
